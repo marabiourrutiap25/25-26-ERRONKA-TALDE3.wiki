@@ -5,11 +5,11 @@ sudo apt update
 sudo apt install vsftpd -y
 ```
 
-> OpenSSH bezalaxe, VSFTPD instalatzen dugu FTP/FTPS zerbitzaria izateko.
+> OpenSSH bezala, VSFTPD instalatzen dugu FTP/FTPS zerbitzaria izateko.
 
 ---
 
-## 2️⃣ FTP erabiltzaileak sortu
+## 2️⃣ FTP erabiltzailea sortu
 
 ### `frontuser` erabiltzaile pertsonalizatua
 
@@ -92,15 +92,34 @@ pasv_min_port=30000
 pasv_max_port=30100
 ```
 
-> Lerroak azalduz:  
+> Lerro bakoitza azalduz:  
 > - `listen=YES` → Zerbitzaria IPv4 bakarrik entzuten du.  
+> - `listen_ipv6=NO` → IPv6 ez da erabiliko.  
 > - `xferlog_enable=YES` → Transferentzia logak aktibatuta.  
+> - `xferlog_file=/var/log/vsftpd.log` → Transferentzia logen fitxategiaren kokapena.  
 > - `local_enable=YES` → Tokiko erabiltzaileek saioa hasi dezakete.  
-> - `chroot_local_user=YES` → Erabiltzaile lokalak bere home karpetan mugatzen dira.  
-> - `anonymous_enable=YES` → Anonimoak sar daitezke.  
-> - `anon_root=/srv/ftp/public` → Anonimoentzako erroa.  
-> - `ssl_enable=YES` → FTPS aktibatuta.  
-> - `pasv_enable=YES` → FTP pasibo modua, portuak 30000-30100 artean.
+> - `chroot_local_user=YES` → Erabiltzaile lokal bakoitza bere home karpetara mugatzen da.  
+> - `write_enable=YES` → Idazteko aukera baimenduta daude tokiko erabiltzaileentzat.  
+> - `allow_writeable_chroot=YES` → Chroot egoeran dauden erabiltzaileek karpeta idaz dezakete.  
+> - `secure_chroot_dir=/var/run/vsftpd/empty` → Chroot seguruentzako karpeta hutsa.  
+> - `anonymous_enable=YES` → Anonimoek FTP zerbitzarira sar daitezke.  
+> - `anon_root=/srv/ftp/public` → Anonimoentzako erroa `/srv/ftp/public`.  
+> - `anon_upload_enable=YES` → Anonimoek fitxategiak igo ditzakete.  
+> - `anon_mkdir_write_enable=YES` → Anonimoek karpetak sor ditzakete.  
+> - `anon_other_write_enable=YES` → Beste idazketa aukera batzuk anonimoentzako baimenduta.  
+> - `ascii_upload_enable=NO` → ASCII moduan fitxategiak igotzea ez da aktibatuta.  
+> - `ascii_download_enable=NO` → ASCII moduan fitxategiak jaistea ez da aktibatuta.  
+> - `idle_session_timeout=300` → 300 segundoko inaktibitatean sesioa automatikoki itxi.  
+> - `data_connection_timeout=120` → 120 segundoko datu konexio epea.  
+> - `ssl_enable=YES` → FTPS aktibatuta, konexio seguruak egiteko.  
+> - `allow_anon_ssl=YES` → Anonimoek SSL erabil dezakete.  
+> - `force_local_data_ssl=NO` → Tokiko datu trukea SSL gabe baimenduta.  
+> - `force_local_logins_ssl=NO` → Tokiko loginak SSL gabe baimenduta.  
+> - `rsa_cert_file=/etc/ssl/private/vsftpd.pem` → Zerbitzariaren SSL zertifikatu publikoa.  
+> - `rsa_private_key_file=/etc/ssl/private/vsftpd.pem` → Zerbitzariaren giltza pribatua.  
+> - `pasv_enable=YES` → FTP pasibo modua aktibatuta.  
+> - `pasv_min_port=30000` → Pasibo moduan erabiliko diren portu minimoa.  
+> - `pasv_max_port=30100` → Pasibo moduan erabiliko diren portu maximoa.
 
 ---
 
@@ -110,7 +129,7 @@ pasv_max_port=30100
 /etc/ftpusers
 ```
 
-> Honako erabiltzaileak sartu:  
+> Honako erabiltzaileak egin behar dira:  
 > root, daemon, bin, sys, sync, games, man, lp, mail, news, uucp, nobody, t3, backuser  
 
 > Hau segurtasunaren alde: erabiltzaile kritikoak, baita SSH bakarrik erabiliko dutenak, FTP-rako debekatuta daude.
