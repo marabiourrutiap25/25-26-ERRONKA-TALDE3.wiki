@@ -1,6 +1,3 @@
-"
-# 🔐 SSH konfigurazioa eta erabiltzaileak
-
 ## 1️⃣ OpenSSH zerbitzaria instalatu
 
 ```bash
