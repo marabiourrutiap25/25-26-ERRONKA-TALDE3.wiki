@@ -134,8 +134,8 @@ sudo systemctl status ssh
 ## 🔟 SSH bidez konektatu
 
 ```bash
-ssh -i ~/.ssh/id_ed25519 t3@192.168.201.53
-ssh -i ~/.ssh/id_ed25519 backuser@192.168.201.53
+ssh t3@192.168.201.53
+ssh backuser@192.168.201.53
 ```
 
 > Zerbitzarira segurtasunez sartzeko, pasahitzik gabe.
@@ -149,5 +149,5 @@ ssh -i ~/.ssh/id_ed25519 backuser@192.168.201.53
 - Hasieran pasahitza baimenduta, gero gako publikoa bakarrik.
 - `t3` eta `backuser` erabiltzaileek gako publikoei esker sartuko dira.
 - `.ssh` karpeta eta `Authorized_key` fitxategiaren baimenak zuzendu dira.
-- SCP edo `ssh-copy-id` erabiliz klabeak kudeatu dira.
+- SCP erabiliz klabeak kudeatu dira.
 ```
